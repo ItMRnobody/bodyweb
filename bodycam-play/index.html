@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BODYCAM // TACTICAL WEB</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #040608;
+        color: #edf2f5;
+        font-family: 'Segoe UI', 'Consolas', system-ui, sans-serif;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      canvas#game-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+      }
+      #boot-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(28, 38, 48, 0.45) 0%, rgba(5, 7, 10, 0.96) 68%, #020304 100%),
+          repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 3px);
+        color: #edf2f5;
+        text-align: center;
+        cursor: wait;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      #boot-overlay.ready {
+        cursor: pointer;
+      }
+      #boot-overlay.hidden {
+        opacity: 0;
+        transform: scale(1.02);
+        pointer-events: none;
+      }
+      .boot-frame {
+        position: relative;
+        padding: 36px 52px;
+        background: rgba(10, 14, 19, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(12px);
+        min-width: min(460px, 88vw);
+      }
+      .boot-corner {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-color: #e03c32;
+        border-style: solid;
+      }
+      .boot-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+      .boot-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+      .boot-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+      .boot-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+      @keyframes bootPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.32; }
+      }
+      .boot-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #e03c32;
+        box-shadow: 0 0 10px #e03c32;
+        animation: bootPulse 1.4s ease-in-out infinite;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Cuwsg7wc.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CbdTX6gw.js">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="boot-overlay">
+        <div class="boot-frame">
+          <div class="boot-corner boot-tl"></div>
+          <div class="boot-corner boot-tr"></div>
+          <div class="boot-corner boot-bl"></div>
+          <div class="boot-corner boot-br"></div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Consolas',monospace;font-size:11px;letter-spacing:0.28em;color:#8fa1b0;margin-bottom:14px;">
+            <span class="boot-dot"></span>
+            <span>AXON BODY 4 // 100% OFFLINE</span>
+          </div>
+          <div style="font-size:40px;font-weight:900;letter-spacing:0.24em;color:#f5f8fa;line-height:1;margin-bottom:8px;">
+            BODYCAM
+          </div>
+          <div style="font-family:'Consolas',monospace;font-size:11px;letter-spacing:0.22em;color:#6f808f;margin-bottom:26px;">
+            TACTICAL RECONSTRUCTION ENGINE
+          </div>
+          <div id="boot-status" style="display:inline-block;font-family:'Consolas',monospace;font-size:15px;font-weight:700;letter-spacing:0.2em;color:#ffffff;background:linear-gradient(90deg,#b82925 0%,#d93832 100%);padding:13px 32px;box-shadow:0 8px 24px rgba(217,56,50,0.35);">
+            INITIALIZING SYSTEMS...
+          </div>
+          <div id="boot-sub" style="margin-top:14px;font-size:13px;color:#9eb0be;">
+            در حال آماده‌سازی شیدرها و صحنه...
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
